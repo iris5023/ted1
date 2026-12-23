@@ -1,0 +1,11 @@
+{
+  "title": "mtrial1",
+  "description": "Explore TEDxSJEC event details, speakers, schedule, and venue, then register and pay for a ticket through an immersive, cinematic experience.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
