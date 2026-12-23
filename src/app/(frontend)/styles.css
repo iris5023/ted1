@@ -1,0 +1,67 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+@import "tailwindcss";
+
+@layer base {
+  html { background: #0a0a0a; }
+  body { font-family: Inter, Arial, sans-serif; }
+  :where(a,button,input):focus-visible { outline: 2px solid #ff9cab; outline-offset: 3px; }
+}
+
+.ted-collapse { animation: ted-collapse 1.08s cubic-bezier(.45,.05,.23,1) both; transform-origin: 50% 30vh; }
+.ted-spin-out { animation-name: ted-spin-out; }
+.ted-arrive { animation: ted-fade-in .56s ease both; }
+.ted-fade-out { animation: ted-fade-out .26s ease both; }
+.ted-origami { animation: ted-flight 1.65s ease both; }
+.ted-vortex { animation: ted-shroud 1.76s ease both; }
+.ted-singularity { animation: ted-sun 1.76s ease both; background: radial-gradient(circle,#0a0a0a 39%,#7a0014 49%,#ff6b7f 53%,#0a0a0a00 72%); }
+
+@keyframes ted-collapse {
+  0% { clip-path: polygon(0 0,100% 0,100% 100%,0 100%); }
+  64% { opacity: .9; }
+  100% { clip-path: polygon(48% 23vh,64% 32vh,52% 47vh,45% 39vh); transform: perspective(900px) rotateY(-38deg) rotateZ(-8deg) scale(.36); opacity: 0; }
+}
+@keyframes ted-spin-out {
+  from { clip-path: circle(150vmax at 50% 40vh); }
+  to { clip-path: circle(0 at 50% 40vh); transform: rotate(160deg) scale(.2); opacity: 0; }
+}
+@keyframes ted-flight {
+  0%,39% { opacity: 0; transform: translate(-25vw, 3vh) rotate(-24deg) scale(.45); }
+  54% { opacity: 1; transform: translate(-7vw,2vh) rotate(-12deg) scale(1); }
+  77% { opacity: 1; }
+  100% { opacity: 0; transform: translate(60vw,-37vh) rotate(-22deg) scale(.34); }
+}
+@keyframes ted-shroud { 0%,100% { background: transparent; } 48%,68% { background:#0a0a0a; } }
+@keyframes ted-sun {
+  0% { opacity:0; transform:scale(.06) rotate(0); }
+  49% { opacity:1; transform:scale(1) rotate(160deg); }
+  69% { opacity:1; background:radial-gradient(circle,#fff 37%,#ff6b7f 62%,#eb002800 73%); box-shadow:0 0 80px #eb0028; }
+  100% { opacity:0; transform:scale(2.1) rotate(360deg); }
+}
+@keyframes ted-fade-in { from { opacity:0; } to { opacity:1; } }
+@keyframes ted-fade-out { to { opacity:0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .ted-arrive, .ted-fade-out { animation-duration:.16s; }
+}
+
+.figma-custom-code-fragment {
+  display: contents;
+}
+
+.figma-bypass-link {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 2147483647;
+  transform: translateY(-150%);
+  border-radius: 6px;
+  background: #111827;
+  color: #fff;
+  padding: 8px 12px;
+  font: 600 14px/1.2 system-ui, sans-serif;
+  text-decoration: none;
+}
+
+.figma-bypass-link:focus {
+  transform: translateY(0);
+}
